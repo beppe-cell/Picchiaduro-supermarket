@@ -29,7 +29,7 @@ const presMe=()=>NET&&NET.lobby?(NET.rkq?'rank':'fun'):NET&&(NET.peer||NET.room)
 function presTell(){const s=presMe();if(PRES.room&&PRES.act&&s!==presTell.s){presTell.s=s;nsend(PRES.act,{s},undefined)}presDraw()}
 function presOff(){presOn.want=0;presTell.s=null;if(PRES.room){const r=PRES.room;PRES.room=null;PRES.act=null;PRES.peers.clear();netQuit(r)}}
 const ONT='RANKED: set al meglio di 3 incontri, conta per punti e classifica. PARTITA FOR FUN: senza punti.';
-const NETV=4,NETD=2,NETW=14/* fotogrammi massimi previsti senza i comandi dell'avversario */,NETH=60,NETAPP='superrissa-picchiaduro',NETK='lrudbpkhs',NETTO=8000;
+const NETV=5,NETD=2,NETW=14/* fotogrammi massimi previsti senza i comandi dell'avversario */,NETH=60,NETAPP='superrissa-picchiaduro',NETK='lrudbpkhso',NETTO=8000;
 /* server Nostr per trovarsi: tutti usano la stessa lista intera (senza, la libreria ne sceglie 5 a caso
    tra server poco noti in base al nome del gioco). Bastano uno o due server vivi in comune */
 const NETRELAYS=['wss://nos.lol','wss://relay.damus.io','wss://nostr.mom','wss://relay.primal.net',
@@ -43,8 +43,8 @@ const room=L.joinRoom(NETCFG,id);NETROOMS[id]={room};return room}
 function netQuit(room,ms){for(const[id,o]of Object.entries(NETROOMS))if(o.room===room){clearTimeout(o.leaving);
  const go=()=>{if(NETROOMS[id]===o){delete NETROOMS[id];try{room.leave()}catch(e){}}};if(ms)o.leaving=setTimeout(go,ms);else go();return}try{room.leave()}catch(e){}}
 let NET=null,NETLIB=null;
-const netEnc=i=>{let v=0;for(let j=0;j<9;j++)if(i[NETK[j]])v|=1<<j;return v};
-const netDec=v=>{const i={};for(let j=0;j<9;j++)if(v>>j&1)i[NETK[j]]=1;return i};
+const netEnc=i=>{let v=0;for(let j=0;j<NETK.length;j++)if(i[NETK[j]])v|=1<<j;return v};
+const netDec=v=>{const i={};for(let j=0;j<NETK.length;j++)if(v>>j&1)i[NETK[j]]=1;return i};
 const netCode=()=>{let c='';for(let i=0;i<4;i++)c+='ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.random()*24|0];return c};
 /** la libreria si scarica solo qui (window.NETFAKE: trasporto finto per i test) */
 async function netLib(){if(window.NETFAKE)return window.NETFAKE;if(!NETLIB)NETLIB=await import(new URL('assets/vendor/trystero-nostr.mjs?v='+VER,document.baseURI).href)/* percorso dalla pagina, non da questo file */;return NETLIB}

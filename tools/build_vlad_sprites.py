@@ -25,7 +25,7 @@ k = [fig(5426, i) for i in range(3)]
 sheet('idle', [idle0])                                    # respiro fatto in gioco (leggero bob)
 sheet('walk', [idle0, walk2])
 sheet('punch', [idle0, punch1, punch1, punch1, idle0])
-sheet('heavy', [crouch0, crouch0, punch1, punch1, idle0])  # carica accovacciato e scatta col pugno
+sheet('heavy', [idle0, idle0, punch1, punch1, idle0])  # carica in guardia (in piedi) e scatta col pugno: accovacciato sembrava rimpicciolirsi
 sheet('kick', [k[0], k[1], k[1], k[1], k[2]])
 # speciale: estrae lo spruzzino, mira, spruzza. Nella tavola la 2a e la 3a figura si toccano con gli
 # stivali: la 2a si ritaglia a gradini (busto e spruzzino < x828, gamba < x760, stivale < x736, punta < x754:

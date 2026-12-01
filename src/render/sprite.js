@@ -7,7 +7,7 @@ if(s=='walk'){name='walk';fi=(t/12|0)%SPRN.walk}
 else if(s=='idle')fi=(t/20|0)%SPRN.idle;
 else if(s=='jump'){name='jump';fi=f.vy<-3?0:f.vy<3?1:2}
 else if(s=='block')name='block';
-else if(s=='crouch')name='crouch';
+else if(s=='crouch'||s=='roll')name='crouch';/* capriola: posa accovacciata che ruota */
 else if(s=='hit'&&SPR.hit)name='hit';
 else if(s=='atk'){name=f.atk=='s'?'special':f.atk=='p'?'punch':f.atk=='k'?'kick':'heavy';if(!SPR[name])name='idle';else if(name=='special'&&ss.spT)fi=ss.spT.filter(v=>t>=v).length;else{const m=MV[f.atk];fi=Math.min(t<m.su-2?0:t<m.su?1:t<m.su+m.ac?2:t<m.su+m.ac+2?3:4,SPRN[name]-1)}}
 else if(s=='ko'){if(t<35&&SPR.fall){name='fall';fi=Math.min(t/12|0,SPRN.fall-1)}else if(SPR.ko){name='ko';fi=0}}
@@ -16,6 +16,8 @@ if(!SPR[name])name='idle';
 const src=SPR[name],fw=src.width/SPRN[name],fh=src.height,k=SPRK;
 c.save();c.imageSmoothingEnabled=false;c.translate(x|0,y|0);c.scale(f.face*sc,sc);
 if(s=='hit'&&name!='hit')c.rotate(-.08);
+if(s=='roll'){const q=Math.min(1,t/ROLL.iv1),h=fh*k/2;/* un giro completo durante l'invulnerabilita', poi si rialza */
+c.translate(0,-h);c.rotate(6.283*q*(f.rd||1)*f.face);c.translate(0,h);if(inv(f))c.globalAlpha=t%4<2?.45:.75}
 if(name=='idle'&&SPRN.idle==1)c.scale(1,1+Math.sin(t/14)*.012);
 if(s=='atk'&&f.atk=='s'){c.fillStyle='rgba(255,210,63,.3)';c.fillRect(-34,-fh*k-6,68,fh*k+6)}
 c.drawImage(src,fi*fw,0,fw,fh,-fw*k/2,-fh*k,fw*k,fh*k);c.restore()}

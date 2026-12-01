@@ -180,7 +180,11 @@ e **VLAD IN PUMP** (1500 cedolini, `assets/characters/vlad/skin-pump/`: a torso 
 | Pugno forte / calcio / pugno | `J` / `K` / `L` | FORTE (in basso) / CALCIO / PUGNO (in alto) |
 | Speciale (barra SUPER piena) | `I` | SPECIALE (si illumina quando è carico) |
 | Parata (danno /10) | `SPAZIO` / `SHIFT` | PARATA |
+| Schivata: capriola invulnerabile (avanti con una direzione, altrimenti indietro) | `O` | SCHIVATA |
 | Pausa | `ESC` / `P` | II |
+
+Il movimento ha la priorità sull'attacco: a terra, muoverti, saltare o fare la capriola interrompe pugno,
+calcio e colpo forte (la speciale no), e con una direzione premuta il colpo parte solo quando la lasci.
 
 Sul telefono la levetta compare dove appoggi il pollice; sui pulsanti puoi far scorrere il dito da uno
 all'altro. In verticale i comandi hanno un pannello tutto loro sotto l'arena. Un colpo premuto mentre ne
